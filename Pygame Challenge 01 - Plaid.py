@@ -95,5 +95,42 @@ while True:
 
 
 pygame.quit()
+import pygame
+pygame.init()
+
+# Window setup
+window = pygame.display.set_mode((500, 500))
+clock = pygame.time.Clock()
+
+# Colours (2 only)
+RED = (255, 0, 0)
+BLUE = (0, 0, 255)
+WHITE = (255, 255, 255)
+
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    # Background
+    window.fill(WHITE)
+
+    # Vertical lines
+    pygame.draw.line(window, RED, (100, 0), (100, 500), 5)
+    pygame.draw.line(window, BLUE, (200, 0), (200, 500), 5)
+    pygame.draw.line(window, RED, (300, 0), (300, 500), 5)
+    pygame.draw.line(window, BLUE, (400, 0), (400, 500), 5)
+
+    # Horizontal lines
+    pygame.draw.line(window, BLUE, (0, 100), (500, 100), 5)
+    pygame.draw.line(window, RED, (0, 200), (500, 200), 5)
+    pygame.draw.line(window, BLUE, (0, 300), (500, 300), 5)
+    pygame.draw.line(window, RED, (0, 400), (500, 400), 5)
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
 
 
